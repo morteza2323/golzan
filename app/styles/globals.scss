@@ -1,0 +1,237 @@
+// styles/globals.scss
+@use './variables' as *;
+@use 'sass:color';
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0;
+  background: $color-bg;
+  color: $color-text;
+  line-height: 1.7;
+}
+
+.container {
+  width: $container-width;
+  margin-inline: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 1rem 0;
+  font-weight: 700;
+}
+
+.section-subtitle {
+  color: rgba($color-text, 0.7);
+  margin-bottom: 2rem;
+}
+
+.btn {
+  border: none;
+  outline: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background: $color-blue-dark;
+  color: #fff;
+
+  &:hover {
+    background: color.scale($color-blue-dark, $lightness:-5%);
+  }
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(#fff, 0.4);
+  color: #fff;
+  &:hover {
+    background: rgba(#fff, 0.1);
+  }
+}
+
+.btn-light {
+  background: #fff;
+  color: $color-blue-dark;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: $color-blue-dark;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero {
+  position: relative;
+  background: linear-gradient(130deg, $color-blue-dark 0%, $color-brown 65%);
+  color: #fff;
+  padding: 6rem 0 5rem;
+  overflow: hidden;
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 45%);
+    pointer-events: none;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    max-width: 42rem;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 2.8vw, 3.4rem);
+  }
+
+  &__eyebrow {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    opacity: 0.85;
+    margin-bottom: 1rem;
+  }
+
+  &__subtitle {
+    margin-top: 1.25rem;
+    margin-bottom: 2rem;
+    max-width: 34rem;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+}
+
+.features {
+  padding: 4rem 0 3rem;
+
+  h2 {
+    text-align: right;
+  }
+  .features__grid {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+.feature-card {
+  background: #fff;
+  border: 1px solid rgba($color-brown, 0.18);
+  border-radius: $radius-md;
+  padding: 1.4rem 1.2rem 1.2rem 1.2rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03);
+
+  h3 {
+    color: $color-brown;
+  }
+
+  &__link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: $color-blue-dark;
+    font-weight: 600;
+  }
+}
+
+.about {
+  padding: 4rem 0;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+
+  &__text {
+    background: #fff;
+    border-radius: $radius-md;
+    padding: 2rem;
+    border: 1px solid rgba($color-brown, 0.06);
+  }
+
+  &__text ul {
+    margin-top: 1.5rem;
+    padding-right: 1.2rem;
+
+    li {
+      margin-bottom: 0.5rem;
+      list-style: "• ";
+      color: rgba($color-text, 0.85);
+    }
+  }
+
+  &__box {
+    background: $color-brown;
+    color: #fff;
+    border-radius: $radius-md;
+    padding: 1.8rem 1.5rem;
+  }
+
+  &__stat {
+    margin-top: 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+}
+
+.projects {
+  background: $color-muted;
+  padding: 4rem 0;
+
+  .projects__grid {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .project-card {
+    background: #fff;
+    border-radius: $radius-md;
+    padding: 1.5rem;
+    border: 1px solid rgba($color-blue-dark, 0.05);
+  }
+}
+
+.contact-banner {
+  background: linear-gradient(120deg, $color-blue-dark, $color-brown);
+  padding: 3.2rem 0;
+  margin-top: 0;
+
+  &__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    color: #fff;
+    @media (max-width: 768px) {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+}
+
+

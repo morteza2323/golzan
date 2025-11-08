@@ -1,0 +1,139 @@
+@use "../styles/variables" as *;
+
+.video-player {
+  /* اندازه جمع‌وجور و وسط‌چین */
+  width: min(820px, 100%);
+  margin: 0 auto;
+  border: 1px solid rgba($color-blue-dark, 0.12);
+  border-radius: $radius-lg;
+  background: #fff;
+  box-shadow: $shadow-soft;
+  overflow: hidden;
+
+  .vp-screen {
+    position: relative;
+    background: linear-gradient(180deg, #f7fafc, #eef6fb);
+    aspect-ratio: 16 / 9;
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .vp-bigplay {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 84px;
+      height: 84px;
+      border: none;
+      border-radius: 999px;
+      background: rgba($color-blue-dark, 0.15);
+      color: $color-blue-dark;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+
+      &:hover {
+        transform: scale(1.06);
+        background: rgba($color-blue-dark, 0.22);
+        color: #0f4d73;
+      }
+    }
+  }
+
+  .vp-controls {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: auto auto 1fr auto auto auto;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.6rem 0.75rem;
+    background: linear-gradient(180deg, #fff, #f7fbff);
+    border-top: 1px solid rgba($color-blue-dark, 0.08);
+
+    .ctl {
+      background: rgba($color-blue, 0.16);
+      color: $color-blue-dark;
+      border: 1px solid rgba($color-blue-dark, 0.22);
+      border-radius: 0.6rem;
+      padding: 0.35rem 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      svg {
+        fill: currentColor;
+      }
+      &:hover {
+        background: rgba($color-blue, 0.28);
+        transform: translateY(-1px);
+      }
+    }
+
+    .time {
+      font-size: 0.85rem;
+      color: rgba($color-text, 0.65);
+      margin-inline-start: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .seek {
+      appearance: none;
+      height: 6px; /* ارتفاع خط */
+      width: 100%;
+      background: linear-gradient(90deg, $color-blue, $color-blue-dark);
+      border-radius: 999px;
+      outline: none;
+      position: relative;
+
+      &::-webkit-slider-thumb {
+        appearance: none;
+        width: 14px;
+        height: 14px;
+        background: #fff;
+        border: 2px solid $color-blue-dark;
+        border-radius: 50%;
+        cursor: pointer;
+
+        /* 👇 این خط باعث می‌شود دقیقاً وسط خط قرار بگیرد */
+        margin-top: -1px; /* اگر زیاد بود -5 یا -6 تست کن */
+      }
+    }
+
+    .vol {
+      appearance: none;
+      width: 84px;
+      height: 6px;
+      background: rgba($color-blue-dark, 0.2);
+      border-radius: 999px;
+      position: relative;
+
+      &::-webkit-slider-thumb {
+        appearance: none;
+        width: 12px;
+        height: 12px;
+        background: $color-blue-dark;
+        border-radius: 50%;
+
+        /* 👇 این هم مثل بالا */
+        margin-top: -1px; /* اگر نیاز بود تغییر بده */
+      }
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  .video-player {
+    width: 100%;
+    border-radius: $radius-md;
+  }
+  .video-player .vp-controls {
+    grid-template-columns: auto auto 1fr auto auto;
+    
+  }
+}
